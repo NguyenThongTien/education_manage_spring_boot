@@ -1,0 +1,18 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /manage_education
+Spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/manage_education
+    username: postgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+jwt:
+  signerKey: "Gg9L9j5g4t6/UhtBG2jKZ5bnpErCxpOghNHn2DdRf0Y="
+  expiration: 3600
+  expiration-refresh: 36000
