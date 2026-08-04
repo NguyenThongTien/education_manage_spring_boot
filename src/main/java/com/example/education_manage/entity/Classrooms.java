@@ -29,11 +29,8 @@ public class Classrooms {
     @ManyToOne
     @JoinColumn(name = "room_id") // cột foreign key trong bảng classroom
     Room room;
-    @ManyToMany
-    @JoinTable(
-            name = "classroom_schedule",
-            joinColumns = @JoinColumn(name = "classroom_id"),
-            inverseJoinColumns = @JoinColumn(name = "schedule_id")
-    )
-    private List<Schedule> schedules;
+    @OneToMany(mappedBy = "classroom", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<ClassroomTeacher> classroomTeacher;
+    @OneToMany(mappedBy = "classroom", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ClassroomSchedule> classroomSchedules;
 }

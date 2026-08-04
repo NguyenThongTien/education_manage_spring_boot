@@ -1,7 +1,11 @@
 package com.example.education_manage.service;
 
+import com.example.education_manage.dto.request.UpdateUserRequest;
 import com.example.education_manage.dto.response.UserDTO;
+import com.example.education_manage.entity.Subjects;
 import com.example.education_manage.entity.User;
+import com.example.education_manage.exceptions.AppExceptions;
+import com.example.education_manage.exceptions.ErrorCode;
 import com.example.education_manage.mapper.UserMapper;
 import com.example.education_manage.repository.UserRepository;
 import lombok.AccessLevel;
@@ -18,9 +22,24 @@ public class AccountService {
     UserRepository userRepository;
 
     public UserDTO getInfoUser(Long userId){
-//        var user = userRepository.findById(infoUserRequest.getUserId());
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
+
+        return UserMapper.toDTO(user);
+    }
+
+    public UserDTO updateInfoUser(UpdateUserRequest updateUserRequest){
+        User updateuser = userRepository.findById(updateUserRequest.getId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        updateuser.setEmail(updateUserRequest.getEmail());
+        updateuser.setLastName(updateUserRequest.getLastName());
+//        updateuser.setPhoneNumber(updateUserRequest.getPhoneNumber());
+        updateuser.setUsername(updateUserRequest.getUsername());
+        updateuser.setFirstName(updateUserRequest.getFirstName());
+        updateuser.setBirthDate(updateUserRequest.getBirthDate());
+
+        User user = userRepository.save(updateuser);
 
         return UserMapper.toDTO(user);
     }

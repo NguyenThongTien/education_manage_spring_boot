@@ -4,6 +4,7 @@ package com.example.education_manage.service;
 import com.example.education_manage.dto.request.CreateSubjectRequest;
 import com.example.education_manage.dto.request.UpdateSubjectRequest;
 import com.example.education_manage.dto.response.SubjectResponse;
+import com.example.education_manage.entity.Room;
 import com.example.education_manage.entity.Subjects;
 import com.example.education_manage.exceptions.AppExceptions;
 import com.example.education_manage.exceptions.ErrorCode;
@@ -50,4 +51,10 @@ public class SubjectService {
                 update.getDescription(), update.isActiveSubject());
     }
 
+    public void removeSubject(Long subjectId){
+        if (!subjectRepository.existsById(subjectId)) {
+            throw new AppExceptions(ErrorCode.SUBJECT_EXISTED);
+        }
+        subjectRepository.deleteById(subjectId);
+    }
 }

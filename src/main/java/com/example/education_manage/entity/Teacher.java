@@ -23,11 +23,6 @@ public class Teacher {
     @OneToOne
     private User user;
 
-    @ManyToMany
-    @JoinTable(
-            name = "classroom_teacher",
-            joinColumns = @JoinColumn(name = "teacher_id"),
-            inverseJoinColumns = @JoinColumn(name = "classroom_id")
-    )
-    private List<Classrooms> classrooms;
+    @OneToMany(mappedBy = "teacher", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<ClassroomTeacher> ClassroomTeacher;
 }

@@ -23,6 +23,7 @@ public class Schedule {
     private DayOfWeek dayOfWeek;
     private String time; // "18:00-20:00"
 
-    @ManyToMany(mappedBy = "schedules")
-    private List<Classrooms> classrooms;
+    // Quan hệ tới bảng trung gian
+    @OneToMany(mappedBy = "schedule", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ClassroomSchedule> classroomSchedules;
 }

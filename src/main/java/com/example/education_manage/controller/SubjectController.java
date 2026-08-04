@@ -28,7 +28,7 @@ public class SubjectController {
         return new DataResponse<>(1000,"success", "Tạo môn thành công!", data);
     }
 
-    @GetMapping("/subjects")
+    @GetMapping("/getSubjects")
     DataResponse<List<Subjects>> getSubjects(){
         var data = subjectService.getSubjects();
         return new DataResponse<>(1000,"success", "Lấy danh sách môn học thành công!", data);
@@ -38,5 +38,11 @@ public class SubjectController {
     DataResponse<SubjectResponse> updateSubjects(@RequestBody UpdateSubjectRequest updateSubjectRequest){
         var data = subjectService.updateSubject(updateSubjectRequest);
         return new DataResponse<>(1000,"success", "Cập nhật môn học thành công!", data);
+    }
+
+    @DeleteMapping("/deleteSubject/{subjectId}")
+    DataResponse<SubjectResponse> removeSubject(@PathVariable Long subjectId){
+        subjectService.removeSubject(subjectId);
+        return new DataResponse<>(1000,"success", "Xóa môn học thành công!", null);
     }
 }

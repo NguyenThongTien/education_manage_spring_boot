@@ -111,7 +111,7 @@ public class AuthService {
     }
 
     public String logout(TokenRequest request) throws ParseException, JOSEException {
-        SignedJWT signToken = verifyToken(request.getToken(), true);
+        SignedJWT signToken = verifyTokenForLogout(request.getToken());
 
         jwtUtil.inActiveToken(signToken);
         return  "logout thanh cong";
@@ -136,6 +136,18 @@ public class AuthService {
         }
         if (invalidatedTokenRepository.existsById(signedJWT.getJWTClaimsSet().getJWTID())) {
             throw new RuntimeException("Token da logout");
+        }
+        return signedJWT;
+    }
+
+    public SignedJWT verifyTokenForLogout(String token)
+            throws JOSEException, ParseException {
+        SignedJWT signedJWT = SignedJWT.parse(token);
+        //  CHỈ parse + verify signature
+        JWSVerifier verifier = new MACVerifier(SIGNER_KEY.getBytes());
+
+        if (!signedJWT.verify(verifier)) {
+            throw new RuntimeException("Invalid token");
         }
         return signedJWT;
     }
